@@ -64,6 +64,7 @@ export default function HomeScreen() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [course, setCourse] = useState('');
@@ -601,17 +602,26 @@ export default function HomeScreen() {
                   onChangeText={setEmail}
                   style={styles.input}
                 />
-                <TextInput
-                  placeholder="Senha"
-                  placeholderTextColor="#98a2b3"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  secureTextEntry
-                  textContentType="password"
-                  value={password}
-                  onChangeText={setPassword}
-                  style={styles.input}
-                />
+                <View style={styles.passwordWrap}>
+                  <TextInput
+                    placeholder="Senha"
+                    placeholderTextColor="#98a2b3"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    secureTextEntry={!showPassword}
+                    textContentType="password"
+                    value={password}
+                    onChangeText={setPassword}
+                    style={[styles.input, styles.passwordInput]}
+                  />
+                  <Pressable
+                    onPress={() => setShowPassword((current) => !current)}
+                    style={styles.passwordToggle}
+                    accessibilityRole="button"
+                    accessibilityLabel={showPassword ? 'Ocultar senha' : 'Mostrar senha'}>
+                    <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color="#667085" />
+                  </Pressable>
+                </View>
 
                 <Pressable style={styles.primaryBtn} onPress={handleAuthSubmit}>
                   {loading ? (
@@ -1204,6 +1214,20 @@ const styles = StyleSheet.create({
     fontSize: 17,
     backgroundColor: '#fff',
     color: '#1f2937',
+  },
+  passwordWrap: {
+    position: 'relative',
+  },
+  passwordInput: {
+    paddingRight: 46,
+  },
+  passwordToggle: {
+    position: 'absolute',
+    right: 12,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   primaryBtn: {
     marginTop: 6,
